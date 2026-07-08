@@ -1,30 +1,30 @@
 class Solution:
     def threeSum(self, nums: list[int]) -> list[list[int]]:
+        if nums.count(0)==len(nums):return [[0,0,0]]
+        if nums==[]:return nums
+        i=0
+        l=1
+        r=len(nums)-1
+        temp=set()
         nums.sort()
-        sol=[]
-        for i in range (0,len(nums)-2):
+        L=[]
+        #print(nums)
+        while i<len(nums)-2 and l>i:
+            while l<len(nums)-1 and r>l:
+                #print("Index:   ",i,l,r,"Values:   ",nums[i],nums[l],nums[r],"Sum:   ",nums[i]+nums[l]+nums[r])
+                if nums[i]+nums[l]+nums[r]>0:
+                    r-=1
+                elif nums[i]+nums[l]+nums[r]<0:
+                    l+=1
+                else:
+                    temp.add((nums[i],nums[l],nums[r]))
+                    l+=1
+                    #r=len(nums)-1
+            i+=1
             l=i+1
             r=len(nums)-1
-            while l<r and i!=len(nums)-1:
-                if nums[i]+nums[l]+nums[r]<0:
-                    l+=1
-                elif nums[i]+nums[l]+nums[r]>0:
-                    r-=1
-                else:
-                    sol.append([nums[i],nums[l],nums[r]])
-                    l+=1
-                    r-=1
-
-        sol.sort()
-        sol1=[]
-        for i in sol:
-            i.sort()
-            sol1.append(tuple(i))
-        sol1=list(set(sol1))
-        sol=[]
-        for i in sol1:
-            sol.append(i)  
-        sol.sort()          
-        return sol
+        temp=list(temp)
+        for i in temp:
+            L.append(list(i))
+        return L
             
-
